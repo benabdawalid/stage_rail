@@ -1,0 +1,64 @@
+// Stage Rail Styling - applies to statusbar when enabled
+.o_statusbar_status.o_stage_rail_enabled {
+
+    .o_arrow_button:not(.dropdown-toggle) {
+        // Base styling for all stages
+        transition: all 0.3s ease;
+        position: relative;
+
+        // Previous stages (completed)
+        &.o_stage_rail_previous {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: white;
+            opacity: 0.8;
+
+            &:hover {
+                opacity: 1;
+                background-color: #218838;
+                transform: translateY(-2px);
+            }
+
+            &::before {
+                background-color: #218838;
+            }
+        }
+
+        // Current stage (active)
+        &.o_stage_rail_current {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+            transform: scale(1.05);
+            z-index: 10;
+
+            &::before {
+                background-color: #0056b3;
+            }
+
+            &:hover {
+                background-color: #0056b3;
+            }
+        }
+
+        // Next stages (upcoming)
+        &.o_stage_rail_next {
+            background-color: #e9ecef;
+            border-color: #dee2e6;
+            color: #6c757d;
+            opacity: 0.6;
+
+            &:hover {
+                opacity: 0.8;
+                background-color: #dee2e6;
+                border-color: #ced4da;
+            }
+
+            &::before {
+                background-color: #ced4da;
+            }
+        }
+    }
+}
